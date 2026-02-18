@@ -1,0 +1,48 @@
+﻿<Window x:Class="todoimprove.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        xmlns:local="clr-namespace:todoimprove"
+        mc:Ignorable="d"
+        Icon="C:\Users\sn1f1r\source\repos\todoimprove\todoimprove\Image\icons8-todoist-50.png"
+        Title="MainWindow" Height="521" Width="939" Cursor="">
+    <DockPanel LastChildFill="True">
+        <Border Style="{StaticResource LeftPanel}" Width="250" DockPanel.Dock="Left">
+            <StackPanel>
+                <TextBlock Text="Название приложения" FontSize="22" FontWeight="Bold" Margin="0 20 0 20" TextAlignment="Center" Foreground="White"/>
+                <Separator Margin="0 0 0 20" Background="#3F3F46" Height="2"/>
+                <Grid Cursor="Hand" Style="{StaticResource Panel}" Background="Transparent" MouseLeftButtonDown="AllTaskTextBlock" Height="40">
+                    <StackPanel Orientation="Horizontal"  >
+                        <TextBlock Text="&#xE700;" FontFamily="Segoe MDL2 Assets" Margin="20 0 0 0" FontSize="22" VerticalAlignment="Center" />
+                        <TextBlock Text="Все задачи" Foreground="#D4D4D4" VerticalAlignment="Center" Margin="20 0 0 0" FontSize="16" />
+                    </StackPanel>
+                </Grid>
+                <Grid Cursor="Hand" Style="{StaticResource Panel}" Background="Transparent" MouseLeftButtonDown="TodayTextBlock" Height="40">
+                    <StackPanel Orientation="Horizontal"  >
+                        <TextBlock Text="&#xE1CE;" FontFamily="Segoe MDL2 Assets" Margin="20 0 0 0" FontSize="22" VerticalAlignment="Center" />
+                        <TextBlock Text="Сегодня" Foreground="#D4D4D4" VerticalAlignment="Center" Margin="20 0 0 0" FontSize="16" />
+                    </StackPanel>
+                </Grid>
+                <Grid Cursor="Hand" Style="{StaticResource Panel}" Background="Transparent" MouseLeftButtonDown="OnWeekTextBlock" Height="40">
+                    <StackPanel Orientation="Horizontal"  >
+                        <TextBlock Text="&#xEA3F;" FontFamily="Segoe MDL2 Assets" Margin="20 0 0 0" FontSize="22" VerticalAlignment="Center" />
+                        <TextBlock Text="На неделе" Foreground="#D4D4D4" VerticalAlignment="Center" Margin="20 0 0 0" FontSize="16" />
+                    </StackPanel>
+                </Grid>
+                <Grid Cursor="Hand" Style="{StaticResource Panel}" Background="Transparent" MouseLeftButtonDown="CompletedTextBlock" Height="40">
+                    <StackPanel Orientation="Horizontal"  >
+                        <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" Margin="20 0 0 0" FontSize="22" VerticalAlignment="Center" />
+                        <TextBlock Text="Завершенные" Foreground="#D4D4D4" VerticalAlignment="Center" Margin="20 0 0 0" FontSize="16" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+        
+        <Border Style="{StaticResource MainPanel}">
+            <Frame x:Name="MainFrame" Source="AllTaskPage.xaml" NavigationUIVisibility="Hidden"/>
+        </Border>
+    </DockPanel>
+</Window>
+
